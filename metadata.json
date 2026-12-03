@@ -1,0 +1,6 @@
+{
+  "name": "Cubo 3D — Menu Interativo WebGL",
+  "description": "Aplicativo 3D interativo de um cubo usado como menu navegável em WebGL com Three.js, controles em tempo real via dat.GUI, painel lateral configurável e texturas personalizadas por face.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

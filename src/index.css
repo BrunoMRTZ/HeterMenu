@@ -1,0 +1,219 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: var(--font-sans);
+    background-color: #0d1016;
+    color: #f3f5f8;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes spatial-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+.spatial-float {
+  animation: spatial-float 4.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spatial-float {
+    animation: none;
+  }
+}
+
+.neon-window-frame {
+  background: rgba(7, 20, 44, 0.82);
+  border: 1.5px solid #38bdf8;
+  box-shadow:
+    0 0 22px rgba(56, 189, 248, 0.34),
+    0 0 6px rgba(56, 189, 248, 0.55),
+    inset 0 0 18px rgba(56, 189, 248, 0.12);
+}
+
+.neon-subwindow-frame {
+  background: rgba(6, 17, 38, 0.88);
+  border: 1.5px solid #38bdf8;
+  box-shadow:
+    0 0 16px rgba(56, 189, 248, 0.28),
+    inset 0 0 12px rgba(56, 189, 248, 0.1);
+}
+
+/* Custom subtle scrollbars */
+.studio-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+.studio-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.studio-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 3px;
+}
+.studio-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* Cohesive studio theme overrides for dat.GUI embedded in the side panel */
+.dat-gui-host .dg.main {
+  width: 100% !important;
+  margin-right: 0 !important;
+  font-family: var(--font-sans) !important;
+  font-size: 12px !important;
+  text-shadow: none !important;
+  background: transparent !important;
+}
+
+.dat-gui-host .dg.main > ul {
+  background: transparent !important;
+}
+
+.dat-gui-host .dg .close-button {
+  display: none !important;
+}
+
+.dat-gui-host .dg li.title {
+  background-color: #161b24 !important;
+  background-position: 8px 50% !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+  color: #e6ebf2 !important;
+  font-weight: 600 !important;
+  font-size: 11px !important;
+  letter-spacing: 0.03em !important;
+  height: 34px !important;
+  line-height: 34px !important;
+  padding-left: 24px !important;
+}
+
+.dat-gui-host .dg li:not(.folder) {
+  background-color: #10141c !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04) !important;
+  min-height: 34px !important;
+  line-height: 34px !important;
+  padding: 0 10px !important;
+  color: #b8c2d1 !important;
+}
+
+.dat-gui-host .dg li.cr.number {
+  border-left: 2px solid #e59838 !important;
+}
+.dat-gui-host .dg li.cr.boolean {
+  border-left: 2px solid #52b788 !important;
+}
+.dat-gui-host .dg li.cr.color {
+  border-left: 2px solid #7aa2f7 !important;
+}
+.dat-gui-host .dg li.cr.function {
+  border-left: 2px solid #c084fc !important;
+  cursor: pointer;
+}
+.dat-gui-host .dg li.cr.function:hover {
+  background-color: #181e29 !important;
+  color: #f3f5f8 !important;
+}
+
+.dat-gui-host .dg .property-name {
+  width: 44% !important;
+  color: #aeb8c7 !important;
+  font-size: 11.5px !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dat-gui-host .dg .c {
+  width: 56% !important;
+  display: flex;
+  align-items: center;
+  height: 34px;
+}
+
+.dat-gui-host .dg .c input[type="text"] {
+  background: #1a202c !important;
+  color: #f3f5f8 !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+  border-radius: 4px !important;
+  font-family: var(--font-mono) !important;
+  font-size: 11px !important;
+  height: 22px !important;
+  line-height: 20px !important;
+  padding: 0 5px !important;
+  margin-top: 0 !important;
+}
+
+.dat-gui-host .dg .c .slider {
+  background: #1d2432 !important;
+  height: 18px !important;
+  margin-top: 0 !important;
+  border-radius: 3px !important;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+}
+
+.dat-gui-host .dg .c .slider-fg {
+  background: #e59838 !important;
+}
+
+.dat-gui-host .dg .c input[type="checkbox"] {
+  margin-top: 0 !important;
+  accent-color: #e59838;
+  width: 15px;
+  height: 15px;
+  cursor: pointer;
+}
+
+.dat-gui-host .dg .cr.color .c > div {
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.dat-gui-host .dg .cr.color input[type="text"] {
+  width: 100% !important;
+  text-align: center;
+}
+
+.dat-gui-host .dg .hue-field,
+.dat-gui-host .dg .saturation-field {
+  z-index: 60 !important;
+}
+
+@media (max-width: 767px) {
+  .dat-gui-host .dg li:not(.folder) {
+    min-height: 40px !important;
+    line-height: 40px !important;
+  }
+  .dat-gui-host .dg .c {
+    height: 40px;
+  }
+  .dat-gui-host .dg li.title {
+    height: 40px !important;
+    line-height: 40px !important;
+  }
+}
